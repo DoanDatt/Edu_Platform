@@ -17,7 +17,7 @@
 - **Auth:** JWT in httpOnly cookies set through Next.js Route Handlers instead of localStorage. Safer against XSS, at the cost of more work for token refresh. Refresh tokens rotate and are single-use.
 - **Catalogue:** search, filters, sorting and pagination live in the URL and render with Server Components, so results are shareable and SEO-friendly. Vietnamese and English versions with next-intl.
 - **Course review flow:** `DRAFT → PENDING → PUBLISHED / REJECTED`, with status changes guarded by the previous status, so two admins approving at the same time can't conflict.
-- **Division of work:** I wrote the front end myself. The back end was built with Claude so I could focus on the front end; I designed the API contract, read and ran every change, and kept 95 automated tests plus GitHub Actions CI.
+- **How it was built:** I wrote both the front end and the back end myself. I first learned the back-end architecture (Express, Prisma, queues, testing) together with an AI assistant, then rewrote it by hand so I understand every part. The API contract, data model, 95 automated tests and GitHub Actions CI are my own work.
 - **Hosting:** free tiers (Vercel, Render, Neon) keep the cost at $0. The tradeoff is the cold start above.
 
 **Stack:** Next.js 16 (App Router), React 19, TypeScript, TanStack Query, React Hook Form, Zod, next-intl, shadcn/ui, Tailwind CSS · Express 5, Prisma, PostgreSQL, Redis + BullMQ, Cloudinary · Vitest + Supertest.
@@ -67,7 +67,7 @@ Frontend làm theo [lộ trình](docs/frontend-roadmap.md):
 | Admin: duyệt / từ chối khóa học, quản lý người dùng, danh mục | ✅ |
 | Thông báo trong ứng dụng khi khóa được duyệt, bị từ chối hoặc được mua | ✅ |
 
-**Phân công:** frontend do mình tự viết, dùng Claude để review và giải thích. Backend (Express, Prisma, hàng đợi, test, CI) được xây dựng cùng Claude để mình tập trung vào frontend; mình đọc hiểu, chạy thử và kiểm tra lại toàn bộ.
+**Cách làm:** frontend và backend đều do mình tự viết. Ban đầu mình học kiến trúc backend (Express, Prisma, hàng đợi, test, CI) cùng trợ lý AI, sau đó tự viết lại bằng tay để hiểu từng phần. Hợp đồng API, mô hình dữ liệu, 95 test và CI là sản phẩm của mình.
 
 ## Kiến trúc triển khai
 
